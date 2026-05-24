@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CLICK THIS</title>
+
+  <style>
+    body{
+      margin:0;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      height:100vh;
+      background:black;
+      overflow:hidden;
+    }
+
+    #btn{
+      padding:20px 50px;
+      font-size:30px;
+      cursor:pointer;
+      border:none;
+      border-radius:10px;
+    }
+
+    #video{
+      display:none;
+      width:100vw;
+      height:100vh;
+      object-fit:cover;
+      background:black;
+    }
+  </style>
+</head>
+<body>
+
+<button id="btn">CLICK THIS</button>
+
+<video id="video" playsinline>
+  <source src="video.mp4" type="video/mp4">
+</video>
+
+<script>
+  const btn = document.getElementById("btn");
+  const video = document.getElementById("video");
+
+  btn.addEventListener("click", async () => {
+
+    btn.style.display = "none";
+    video.style.display = "block";
+
+    try {
+      await video.play();
+    } catch(err) {
+      alert("Video failed to play");
+      console.log(err);
+    }
+
+  });
+</script>
+
+</body>
+</html>
